@@ -2,15 +2,20 @@ import "server-only";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import type { PublicFeed, RawFeed, RawPrediction } from "@/data/feed-types";
+import { env } from "./env";
 
 /**
- * Reads web/data/feed.json (written by the Python job twice a day). The file holds
- * every prediction, so only `publicFeed()` — with upcoming predictions removed — is
- * ever sent to a browser; single predictions go out through /api/predictions after
- * the visitor's plan is checked.
+ * Reads the feed written by the Python job twice a day. On a computer that runs the job it
+ * is web/data/feed.json; on Vercel it is downloaded (server-side, with the service key) from
+ * the private Supabase Storage bucket the GitHub Actions job uploads to. The file holds
+ * every prediction, so only `publicFeed()` — with upcoming predictions removed — is ever
+ * sent to a browser; single predictions go out through /api/predictions after the
+ * visitor's plan is checked.
  */
 const FILE = path.join(/* turbopackIgnore: true */ process.cwd(), "data", "feed.json");
+const REMOTE_TTL = 5 * 60_000; // the job runs a few times a day; 5 minutes is plenty fresh
 let cache: { mtime: number; feed: RawFeed } | null = null;
+let remote: { at: number; feed: RawFeed } | null = null;
 
 export async function readFeed(): Promise<RawFeed | null> {
   try {
@@ -18,9 +23,36 @@ export async function readFeed(): Promise<RawFeed | null> {
     if (!cache || cache.mtime !== s.mtimeMs) cache = { mtime: s.mtimeMs, feed: JSON.parse(await readFile(FILE, "utf-8")) as RawFeed };
     return cache.feed;
   } catch {
-    return null; // no feed yet: the site falls back to illustrative sample data
+    return readRemoteFeed(); // no local file (Vercel): the bucket, else sample data
   }
 }
+
+async function readRemoteFeed(): Promise<RawFeed | null> {
+  if (remote && Date.now() - remote.at < REMOTE_TTL) return remote.feed;
+  const r = await storageGet("web/data/feed.json");
+  if (!r) return remote?.feed ?? null; // keep the last good copy if the bucket is unreachable
+  const feed = JSON.parse(await r.text()) as RawFeed;
+  // Crests are not in the deployment either: serve them from the bucket through /crest.
+  const swap = (m: Record<string, string> = {}) => Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v.replace(/^\/logos\//, "/crest/")]));
+  if (feed.logos) feed.logos = { football: swap(feed.logos.football), nba: swap(feed.logos.nba), leagues: swap(feed.logos.leagues) };
+  remote = { at: Date.now(), feed };
+  return feed;
+}
+
+/** GET an object from the private bucket with the service key (server only). Null if missing or not configured. */
+export async function storageGet(objectPath: string): Promise<Response | null> {
+  const url = env("SUPABASE_URL").replace(/\/+$/, ""), key = env("SUPABASE_SERVICE_KEY");
+  if (!url || !key) return null;
+  try {
+    const r = await fetch(`${url}/storage/v1/object/${BUCKET}/${objectPath}`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: "no-store", signal: AbortSignal.timeout(20_000),
+    });
+    return r.ok ? r : null;
+  } catch {
+    return null;
+  }
+}
+export const BUCKET = "predictarena-data";
 
 const FINISHED = new Set(["FINISHED", "AWARDED"]);
 export const isFinishedFootball = (status: string) => FINISHED.has(status);

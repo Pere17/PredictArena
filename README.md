@@ -31,21 +31,34 @@ pip install -r requirements.txt
 copy .env.example .env      # fill in keys later; .env is never committed
 ```
 
-## Deploy (Streamlit Community Cloud)
+## Deploy (website on Vercel, updates on GitHub Actions)
 
-1. Sign in at https://share.streamlit.io with GitHub and choose **Create app** -> this repository,
-   branch `main`, main file `src/app/main.py`. Under **Advanced settings** pick **Python 3.11**.
-2. In **Secrets**, paste `.streamlit/secrets.toml.example` with real values (same as `.env`).
-   Set `APP_URL` to the app's own address (`https://<name>.streamlit.app`) so Paystack returns
-   members to the deployed app. Only `sk_test_` Paystack keys are accepted.
-3. Deploy. The theme comes from `.streamlit/config.toml`; packages from `requirements.txt`
-   (scikit-learn and xgboost are pinned to the versions the saved models need).
+Nothing depends on a home PC:
 
-What the cloud app reads: the CSVs in `data/`, the models in `models_saved/`, and
-`data/predictarena.db` (upcoming football fixtures and their stored predictions). The cloud app
-does not run the twice-daily update job, so fixtures stay as of the last push: run
-`scripts\update_fixtures.bat` locally, then commit and push `data/predictarena.db` to refresh it.
-The website in `web/` is a separate Next.js app and is not part of this deployment.
+```
+GitHub Actions (5 times a day)  ->  private Supabase bucket  <-  website on Vercel
+  fixtures, NBA, predictions,       predictarena-data              reads the feed and crests
+  website feed                      (database, feed, crests)       server-side
+```
+
+* **Update job**: `.github/workflows/update.yml` runs `scripts.cloud_sync pull`, the fixtures,
+  NBA and feed scripts, then `scripts.cloud_sync push`. It needs three repository secrets
+  (Settings -> Secrets and variables -> Actions): `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`,
+  `FOOTBALL_DATA_ORG_KEY`. Run it by hand from the Actions tab with **Run workflow**.
+* **Private bucket** `predictarena-data` holds `data/predictarena.db`, the NBA season files,
+  `web/data/feed.json` and the crests. These hold every upcoming prediction, so they are never
+  committed (this repository is public). The bucket is not public; only the service key opens it.
+* **Website**: import the repository on https://vercel.com/new, set **Root Directory** to `web`
+  (framework Next.js is detected), and add the environment variables `SUPABASE_URL`,
+  `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY`, `PAYSTACK_TEST_SECRET_KEY`, `SESSION_SECRET`
+  (a long random string) and `WEB_APP_URL` (the site's address, e.g. `https://predictarena.vercel.app`,
+  used for the Paystack return link). The site reads the feed from the bucket (refreshed every
+  5 minutes) and serves crests through `/crest/...`. Locally it still reads `web/data/feed.json`.
+* **This PC** (optional): `scripts\update_fixtures.bat` pulls the bucket's copy first and pushes
+  back at the end, so local and cloud runs share one database. The Windows tasks can be turned off.
+
+The Streamlit app (`src/app`) is not deployed; run it locally with `streamlit run src/app/main.py`
+after `python -m scripts.cloud_sync pull` to get the latest fixtures.
 
 ## Phase 1: build the clean football table
 

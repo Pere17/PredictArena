@@ -1,0 +1,56 @@
+# Twice-daily (and daytime) refresh, run by GitHub instead of a home PC:
+# fixtures and results, NBA games, stored predictions, then the website feed.
+# Working files live in the private Supabase bucket (see scripts/cloud_sync.py);
+# nothing with predictions in it is ever committed to this public repository.
+name: Update predictions
+
+on:
+  schedule:
+    # Lagos time (UTC+1): 08:00, 14:00, 17:00, 20:00 and 23:30. GitHub may start a few minutes late.
+    - cron: "0 7,13,16,19 * * *"
+    - cron: "30 22 * * *"
+  workflow_dispatch: {}   # "Run workflow" button on the Actions tab
+
+concurrency:
+  group: update-predictions
+  cancel-in-progress: false   # never two runs writing the database at once
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Download the database and feed from the private bucket
+        run: python -m scripts.cloud_sync pull
+
+      - name: Football fixtures, results and predictions
+        run: python -m src.data.fixtures
+        continue-on-error: true   # API down: keep going with what we have
+
+      - name: NBA games
+        run: python -m src.data.nba
+        continue-on-error: true   # the NBA site sometimes blocks cloud servers; saved seasons are kept
+
+      - name: Build the website feed
+        run: python -m scripts.export_web_feed
+
+      - name: Upload the results to the private bucket
+        run: python -m scripts.cloud_sync push

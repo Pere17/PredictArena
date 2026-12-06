@@ -25,6 +25,10 @@ It runs at the end of `scripts/update_fixtures.bat`, so the site refreshes with 
 twice-daily job. The file is git-ignored and never served directly: it holds every
 prediction. Without it the site falls back to the illustrative sample data.
 
+On Vercel there is no local feed: `readFeed()` downloads it (server-side, service key) from
+the private Supabase bucket `predictarena-data`, which the GitHub Actions job fills; crests come
+from the same bucket through `/crest/...`. See the root README's Deploy section.
+
 Team crests, NBA logos and league emblems are downloaded by `scripts/fetch_logos.py`
 (called from the export; it only goes online when logos are missing or a month old)
 into `web/public/logos/` (git-ignored), so visitors' browsers never call outside servers.
