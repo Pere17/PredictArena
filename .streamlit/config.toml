@@ -1,0 +1,14 @@
+[browser]
+# Privacy: do not send usage statistics to Streamlit.
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#0e8a9e"
+backgroundColor = "#f5f7fa"
+secondaryBackgroundColor = "#e9f3f5"
+textColor = "#12233a"
+baseRadius = "medium"

@@ -1,0 +1,26 @@
+{
+  "Website: long-term + recent results (50%)": {
+    "accuracy": 0.6724659606656581,
+    "log_loss": 0.6027287511681402,
+    "brier": 0.20779018549866804,
+    "matches": 1322
+  },
+  "Logistic regression": {
+    "accuracy": 0.6845688350983359,
+    "log_loss": 0.6003846402770489,
+    "brier": 0.20654833002056594,
+    "matches": 1322
+  },
+  "Plain Elo (no training)": {
+    "accuracy": 0.6754916792738276,
+    "log_loss": 0.6120384279006161,
+    "brier": 0.21085199988779102,
+    "matches": 1322
+  },
+  "Home team always wins": {
+    "accuracy": 0.5552193645990923,
+    "log_loss": 0.6887792070378481,
+    "brier": 0.24780262459700164,
+    "matches": 1322
+  }
+}

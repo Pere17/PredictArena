@@ -1,0 +1,60 @@
+{
+  "1x2": {
+    "Logistic regression (no Elo)": {
+      "accuracy": 0.5184210526315789,
+      "log_loss": 1.0306757127483774,
+      "brier": 0.6162119297036559,
+      "matches": 380
+    },
+    "Logistic regression": {
+      "accuracy": 0.5236842105263158,
+      "log_loss": 1.002201897024672,
+      "brier": 0.5979822970963036,
+      "matches": 380
+    },
+    "XGBoost": {
+      "accuracy": 0.5026315789473684,
+      "log_loss": 1.0085265636444092,
+      "brier": 0.6025566883023711,
+      "matches": 380
+    },
+    "Baseline: training-set frequencies": {
+      "accuracy": 0.3894736842105263,
+      "log_loss": 1.0895713994258227,
+      "brier": 0.6612119523349013,
+      "matches": 380
+    },
+    "Bookmakers (average odds)": {
+      "accuracy": 0.5421052631578948,
+      "log_loss": 0.9801567303059233,
+      "brier": 0.5836994178911535,
+      "matches": 380
+    },
+    "Logistic regression + recent results (50%)": {
+      "accuracy": 0.5263157894736842,
+      "log_loss": 1.0094510468295066,
+      "brier": 0.6031775058427393,
+      "matches": 380
+    }
+  },
+  "over_under": {
+    "Logistic regression": {
+      "accuracy": 0.5394736842105263,
+      "log_loss": 0.6913347308253408,
+      "brier": 0.24907539789120423,
+      "matches": 380
+    },
+    "Baseline: training-set over rate": {
+      "accuracy": 0.45789473684210524,
+      "log_loss": 0.69717765927278,
+      "brier": 0.2520141290629251,
+      "matches": 380
+    },
+    "Bookmakers (average odds)": {
+      "accuracy": 0.5289473684210526,
+      "log_loss": 0.6976312813094311,
+      "brier": 0.25208815929233724,
+      "matches": 380
+    }
+  }
+}

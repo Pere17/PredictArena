@@ -1,0 +1,26 @@
+{
+  "Website: long-term + recent results (50%)": {
+    "accuracy": 0.6484018264840182,
+    "log_loss": 0.6335083382222161,
+    "brier": 0.2215017622511541,
+    "matches": 2409
+  },
+  "Logistic regression (all 5 factors)": {
+    "accuracy": 0.6504773765047738,
+    "log_loss": 0.622150389745055,
+    "brier": 0.21674072877252507,
+    "matches": 2409
+  },
+  "Plain Elo (no training)": {
+    "accuracy": 0.6459111664591116,
+    "log_loss": 0.6339229217857224,
+    "brier": 0.22056377653318282,
+    "matches": 2409
+  },
+  "Higher-ranked player wins": {
+    "accuracy": 0.6210045662100456,
+    "log_loss": 5.236016037944869,
+    "brier": 0.3789946758000867,
+    "matches": 2409
+  }
+}

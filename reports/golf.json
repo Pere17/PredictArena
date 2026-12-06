@@ -1,0 +1,48 @@
+{
+  "h2h": {
+    "Overall strokes gained + form + cuts": {
+      "accuracy": 0.643308387598406,
+      "log_loss": 0.6310174563121761,
+      "auc": 0.6961781219552248,
+      "count": 10289
+    },
+    "Four skill areas + form + cuts": {
+      "accuracy": 0.6441831081737778,
+      "log_loss": 0.6295037327377151,
+      "auc": 0.6998177772971506,
+      "count": 10289
+    },
+    "Better recent strokes gained finishes higher": {
+      "accuracy": 0.6366021965205559,
+      "log_loss": 5.0205268273084345,
+      "auc": 0.6366368745810098,
+      "count": 10289
+    },
+    "Coin flip": {
+      "accuracy": 0.4979103897366119,
+      "log_loss": 0.6931471805599453,
+      "auc": 0.5,
+      "count": 10289
+    },
+    "Website: four skill areas + form + cuts + recent results (50%)": {
+      "accuracy": 0.6396151229468364,
+      "log_loss": 0.6367557568048824,
+      "auc": 0.691472358381039,
+      "count": 10289
+    }
+  },
+  "top10": {
+    "Logistic regression": {
+      "accuracy": 0.9068928184770841,
+      "log_loss": 0.2810234094803027,
+      "auc": 0.7235360620895375,
+      "count": 5542
+    },
+    "Same chance for everyone": {
+      "accuracy": 0.9068928184770841,
+      "log_loss": 0.3103673123868817,
+      "auc": 0.5,
+      "count": 5542
+    }
+  }
+}

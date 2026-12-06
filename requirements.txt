@@ -1,0 +1,17 @@
+# Streamlit app (also what Streamlit Community Cloud installs). Python 3.11.
+# scikit-learn and xgboost are pinned to the versions the saved models in models_saved/
+# were trained with: joblib model files can fail to load on other versions.
+scikit-learn==1.9.1
+xgboost==3.2.0
+pandas>=3.1,<4
+numpy>=2.4,<3
+joblib>=1.6
+streamlit>=1.68,<2
+altair>=6.0,<7
+shap>=0.51
+matplotlib>=3.8
+requests>=2.31
+python-dotenv>=1.0
+tabulate>=0.9
+nba_api>=1.5
+pytest>=8.0
