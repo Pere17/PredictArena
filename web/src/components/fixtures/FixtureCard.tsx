@@ -27,9 +27,40 @@ export function tabsFor(f: MatchFixture) {
     (t.id !== "markets" || f.markets.length > 0 || !!f.gated) && (t.id !== "standings" || !!f.standings || f.source !== "live"));
 }
 
+const metaOf = (side: Side, sport: MatchFixture["sport"]) =>
+  sport === "tennis" ? `#${side.position}` : sport === "basketball" ? side.record ?? "" : side.position ? ordinal(side.position) : "";
+
+/** Phones: one line per side, scoreboard style (crest, name, position, score). */
+function PhoneRows({ f }: { f: MatchFixture }) {
+  const score = f.status === "live" && f.liveScore ? f.liveScore : f.status === "finished" ? f.result : undefined;
+  const live = f.status === "live";
+  return (
+    <div className="flex items-center gap-3 sm:hidden">
+      <div className="min-w-0 flex-1 space-y-2">
+        {[f.home, f.away].map((side, i) => (
+          <div key={i} className="flex items-center gap-2.5">
+            {f.sport === "tennis" ? <PlayerAvatar name={side.name} size={26} /> : <TeamBadge short={side.short} color={side.color} size={26} logo={side.logo} />}
+            {side.flag && <Flag code={side.flag} />}
+            <span className="min-w-0 truncate text-[15px] font-semibold text-ink">{side.name}</span>
+            <span className="tnum shrink-0 text-[11px] text-muted">{metaOf(side, f.sport)}</span>
+            {score && <span className={`tnum ml-auto shrink-0 pl-2 text-lg font-bold ${live ? "text-red" : "text-ink"}`}>{score[i]}</span>}
+          </div>
+        ))}
+      </div>
+      {!score && (
+        <div className="flex w-16 shrink-0 flex-col items-center border-l border-line pl-3">
+          {live ? <span className="text-[11px] font-semibold uppercase tracking-wider text-red">In play</span>
+            : f.status === "postponed" ? <span className="text-center text-[11px] font-semibold text-muted">{f.minute ?? "Postponed"}</span>
+            : <span className="tnum text-sm font-semibold text-ink"><LocalTime iso={f.kickoff} /></span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function SideBlock({ side, align, sport }: { side: Side; align: "left" | "right"; sport: MatchFixture["sport"] }) {
   const individual = sport === "tennis";
-  const meta = individual ? `#${side.position}` : sport === "basketball" ? side.record ?? "" : side.position ? ordinal(side.position) : "";
+  const meta = metaOf(side, sport);
   return (
     <div className={`flex min-w-0 flex-col items-center gap-1.5 text-center sm:items-center sm:gap-3 ${align === "right" ? "sm:flex-row-reverse sm:text-right" : "sm:flex-row sm:text-left"}`}>
       {individual ? <PlayerAvatar name={side.name} size={38} /> : <TeamBadge short={side.short} color={side.color} size={38} logo={side.logo} />}
@@ -119,7 +150,8 @@ export function FixtureCard({ fixture, lockReason = null, onView, preview = fals
         </span>
         {none ? <span className="rounded-md bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-muted">No prediction stored</span> : access}
       </div>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-4">
+      <PhoneRows f={f} />
+      <div className="hidden grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:grid sm:gap-4">
         <SideBlock side={f.home} align="left" sport={f.sport} />
         <div className="flex min-w-[64px] flex-col items-center gap-1">
           {f.status === "live" && f.liveScore ? (
@@ -128,6 +160,8 @@ export function FixtureCard({ fixture, lockReason = null, onView, preview = fals
             <><span className="text-[11px] font-medium text-muted">Full time</span><span className="tnum text-xl font-bold text-ink">{f.result[0]} – {f.result[1]}</span></>
           ) : f.status === "live" ? (
             <><span className="text-[11px] font-semibold uppercase tracking-wider text-red">In play</span><span className="text-xs font-medium uppercase tracking-wider text-muted">vs</span></>
+          ) : f.status === "postponed" ? (
+            <><span className="text-[11px] font-semibold text-muted">{f.minute ?? "Postponed"}</span><span className="text-xs font-medium uppercase tracking-wider text-muted">vs</span></>
           ) : (
             <><span className="text-sm font-semibold text-ink"><LocalTime iso={f.kickoff} /></span><span className="text-xs font-medium uppercase tracking-wider text-muted">vs</span></>
           )}

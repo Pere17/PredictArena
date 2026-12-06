@@ -113,6 +113,8 @@ interface WriteupContext { id: string; home: Side; away: Side; league?: string; 
 
 function footballStatus(f: RawFootballFixture, now: Date): { status: Status; minute?: string } {
   if (f.status === "FINISHED" || f.status === "AWARDED") return { status: "finished" };
+  const off = { POSTPONED: "Postponed", SUSPENDED: "Suspended", CANCELLED: "Cancelled" }[f.status];
+  if (off) return { status: "postponed", minute: off }; // never "finished": it was not played
   if (f.status === "IN_PLAY" || f.status === "PAUSED") return { status: "live", minute: f.status === "PAUSED" ? "HT" : undefined };
   const ko = Date.parse(f.kickoff);
   if (now.getTime() >= ko && now.getTime() < ko + 2 * 3600e3) return { status: "live" };

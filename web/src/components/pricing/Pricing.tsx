@@ -146,7 +146,7 @@ const TESTIMONIALS = [
 export function Pricing() {
   const { billing, setBilling } = useApp();
   return (
-    <section id="pricing" aria-labelledby="price-h" className="relative overflow-hidden py-20 sm:py-28">
+    <section id="pricing" aria-labelledby="price-h" className="relative overflow-hidden py-12 sm:py-20 lg:py-28">
       <div className="absolute inset-x-0 top-0 -z-10 h-[600px] bg-[radial-gradient(50%_60%_at_50%_0%,color-mix(in_oklab,var(--color-gold)_12%,transparent),transparent)]" aria-hidden />
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <Reveal>

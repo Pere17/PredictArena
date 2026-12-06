@@ -46,10 +46,10 @@ export function dayStart(offset: number, now: Date) {
 /* ----------------------------- sports ----------------------------- */
 
 export const SPORTS: Sport[] = [
-  { id: "football", name: "Football", tagline: "Goals, xG & form", description: "Score, result and goal-market probabilities from a model trained on expected goals, form and home advantage.", competitions: ["Premier League", "La Liga", "Serie A", "Bundesliga", "FA Cup"] },
-  { id: "basketball", name: "Basketball", tagline: "Pace, spreads & totals", description: "Projected final scores, spread and total probabilities, quarter-by-quarter flow and player outlooks.", competitions: ["NBA", "EuroLeague", "NCAA", "Liga ACB"] },
-  { id: "tennis", name: "Tennis", tagline: "Serve, return & surface", description: "Set-score forecasts built on serve and return efficiency, surface splits and head-to-head history.", competitions: ["ATP Tour", "WTA Tour", "ATP Challenger", "ITF World Tour"] },
-  { id: "golf", name: "Golf", tagline: "Strokes gained & course fit", description: "Win and top-5 probabilities from strokes-gained profiles, course fit and live round simulation.", competitions: ["PGA Tour", "DP World Tour", "LPGA Tour", "Korn Ferry Tour"] },
+  { id: "football", name: "Football", tagline: "Results, goals & form", description: "Win, draw and over/under 2.5 goals probabilities from a model trained on years of league results: team strength, home and away form, rest and head-to-head.", competitions: ["Premier League", "La Liga", "Serie A", "Bundesliga", "Ligue 1", "Eredivisie"] },
+  { id: "basketball", name: "Basketball", tagline: "Strength, form & rest", description: "Win probabilities for every NBA game from long-run team strength, recent form, rest days and home court.", competitions: ["NBA"] },
+  { id: "tennis", name: "Tennis", tagline: "Ratings, surface & form", description: "Match-winner probabilities from player ratings, surface, recent form and head-to-head. Website fixtures are sample data for now.", competitions: ["ATP Tour", "WTA Tour"] },
+  { id: "golf", name: "Golf", tagline: "Form & course history", description: "Head-to-head and top-10 probabilities from recent form and course history. Website fixtures are sample data for now.", competitions: ["PGA Tour"] },
 ];
 
 /* --------------------------- fictional people --------------------------- */

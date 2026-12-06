@@ -65,8 +65,12 @@ export function useApp() {
 }
 
 /** Scroll to a home-page section; from another page, go to the home page at that section. */
+/** Sections that phones see on their own page instead of the home page. */
+const SECTION_PAGES: Record<string, string> = { simulator: "/aviator", insights: "/insights", about: "/about", why: "/about" };
+
 export const scrollToId = (id: string) => {
   const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (el && el.getClientRects().length > 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  else if (SECTION_PAGES[id] && window.location.pathname !== SECTION_PAGES[id]) window.location.assign(SECTION_PAGES[id]);
   else window.location.assign(new URL(`/#${id}`, window.location.origin));
 };

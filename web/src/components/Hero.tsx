@@ -73,9 +73,9 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg to-transparent" />
       </div>
 
-      <div className="mx-auto grid max-w-[1440px] items-center gap-14 px-4 pb-20 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:px-8 lg:pb-28 lg:pt-24">
+      <div className="mx-auto grid max-w-[1440px] items-center gap-14 px-4 pb-10 pt-8 sm:px-6 sm:pb-20 sm:pt-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:px-8 lg:pb-28 lg:pt-24">
         <div>
-          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 py-1.5 pl-1.5 pr-4 backdrop-blur">
+          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 py-1.5 pl-1.5 pr-4 backdrop-blur">
             <LogoMark size={26} />
             <span className="text-sm font-semibold text-ink">PredictArena</span>
             <span className="h-3.5 w-px bg-line-strong" />
@@ -84,10 +84,10 @@ export function Hero() {
           <h1 id="hero-h" className="font-display text-[42px] font-extrabold leading-[1.02] tracking-tight text-ink sm:text-6xl lg:text-[76px]">
             Where Sports<br />Meet <span className="bg-gradient-to-r from-green via-[#5fe3b0] to-blue bg-clip-text text-transparent">Intelligence</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-2">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-2 sm:mt-6 sm:text-lg">
             Data-driven predictions for Europe&apos;s top football leagues, the NBA and the big tennis and golf tours. Every pick comes with a probability, a confidence level and the reasoning behind it, so you understand the game, not just the score.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
             <button onClick={() => scrollToId("predictions")} className="inline-flex h-13 items-center gap-2 rounded-xl bg-green px-6 text-base font-bold text-on-accent shadow-[0_10px_40px_-10px_rgba(43,227,139,.7)] transition-transform hover:-translate-y-0.5">
               Explore Predictions <ArrowRight size={18} />
             </button>
@@ -96,9 +96,9 @@ export function Hero() {
             </button>
           </div>
 
-          <dl className="mt-12 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+          <dl className="mt-8 grid max-w-xl grid-cols-2 sm:mt-12 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
             {STATS.map((s) => (
-              <div key={s.label} className="bg-bg/85 px-4 py-4 backdrop-blur">
+              <div key={s.label} className="bg-bg/85 px-4 py-3 backdrop-blur sm:py-4">
                 <dt className="text-[11px] font-medium uppercase tracking-wider text-muted">{s.label}</dt>
                 <dd className={`mt-1 text-2xl font-bold sm:text-[28px] ${s.gold ? "gold-text" : "text-ink"}`}><CountUp to={s.to} suffix={s.suffix} /></dd>
               </div>
@@ -106,7 +106,8 @@ export function Hero() {
           </dl>
         </div>
 
-        <HeroPreview />
+        {/* The sample card is decoration: phones go straight from the intro to the real fixtures. */}
+        <div className="hidden lg:block"><HeroPreview /></div>
       </div>
     </section>
   );

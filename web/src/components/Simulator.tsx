@@ -305,7 +305,7 @@ export function Simulator() {
   ];
 
   return (
-    <section id="simulator" aria-labelledby="sim-h" className="relative overflow-hidden py-20 sm:py-28">
+    <section id="simulator" aria-labelledby="sim-h" className="relative overflow-hidden py-12 sm:py-20 lg:py-28">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_70%_30%,color-mix(in_oklab,var(--color-blue)_14%,transparent),transparent)]" aria-hidden />
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">

@@ -87,6 +87,8 @@ export function StatusBadge({ status, minute, result, correct }: { status: Statu
         )}
       </span>
     );
+  if (status === "postponed")
+    return <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-muted ring-1 ring-line">{minute ?? "Postponed"}</span>;
   return <span className="rounded-full bg-blue/10 px-2 py-0.5 text-[11px] font-semibold text-blue-ink ring-1 ring-blue/25">Upcoming</span>;
 }
 

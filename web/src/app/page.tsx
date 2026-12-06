@@ -25,10 +25,13 @@ export default async function Home() {
         <SportsSection />
         <PredictionsHub />
         <NewsSection />
-        <InsightCharts />
-        <About />
-        <Simulator />
-        <WhyUs />
+        {/* Phones get these on their own pages (/insights, /about, /aviator) to keep the home page short. */}
+        <div className="hidden md:block">
+          <InsightCharts />
+          <About />
+          <Simulator />
+          <WhyUs />
+        </div>
         <Pricing />
         <FinalCTA />
       </main>

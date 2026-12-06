@@ -12,6 +12,7 @@ import { NewsImage, SPORT_LABEL, SportChip, TeamTags, teamDirectory, timeAgo, ty
 type Filter = "all" | RawNewsItem["sport"];
 const FIRST = 8; // lead takes two slots: 8 stories fill three rows of three
 const MORE = 9;
+const PHONE_FIRST = 3; // phones: the lead story and three more until "More headlines"
 
 function Meta({ n, onImage = false }: { n: RawNewsItem; onImage?: boolean }) {
   const { now } = useApp();
@@ -54,19 +55,19 @@ function LeadStory({ n, dir }: { n: RawNewsItem; dir: Map<string, TeamTag> }) {
   );
 }
 
-function Story({ n, dir }: { n: RawNewsItem; dir: Map<string, TeamTag> }) {
+function Story({ n, dir, className = "" }: { n: RawNewsItem; dir: Map<string, TeamTag>; className?: string }) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-line-strong focus-within:border-line-strong">
-      <NewsImage n={n} glyph={64} className="aspect-[16/9]" />
-      <div className="flex flex-1 flex-col gap-3 p-5">
+    <article className={`group relative flex h-full flex-row overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-line-strong focus-within:border-line-strong sm:flex-col ${className}`}>
+      <NewsImage n={n} glyph={40} className="min-h-[84px] w-24 shrink-0 self-stretch sm:aspect-[16/9] sm:min-h-0 sm:w-auto" />
+      <div className="flex min-w-0 flex-1 flex-col gap-2 p-3 sm:gap-3 sm:p-5">
         <Meta n={n} />
-        <h3 className="font-display text-base font-semibold leading-snug text-ink">
+        <h3 className="line-clamp-3 font-display text-sm font-semibold leading-snug text-ink sm:line-clamp-none sm:text-base">
           <a href={n.url} target="_blank" rel="noopener noreferrer" className={`${linkCls} group-hover:decoration-line-strong`}>
             {n.title}<span className="sr-only"> (opens {n.source} in a new tab)</span>
           </a>
         </h3>
-        {n.summary && <p className="line-clamp-3 text-sm leading-relaxed text-muted">{n.summary}</p>}
-        <div className="mt-auto flex items-end justify-between gap-3 pt-1">
+        {n.summary && <p className="line-clamp-3 hidden text-sm leading-relaxed text-muted sm:block">{n.summary}</p>}
+        <div className="mt-auto hidden items-end justify-between gap-3 pt-1 sm:flex">
           <TeamTags keys={n.teams} dir={dir} max={2} />
           <span className="ml-auto inline-flex shrink-0 items-center gap-1 text-xs font-medium text-muted transition-colors group-hover:text-ink" aria-hidden>
             Read <ExternalIcon size={13} />
@@ -93,7 +94,7 @@ export function NewsSection() {
   const pick = (f: Filter) => { setFilter(f); setShown(FIRST); };
 
   return (
-    <section id="news" aria-labelledby="news-h" className="relative py-20 sm:py-28">
+    <section id="news" aria-labelledby="news-h" className="relative py-12 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading eyebrow="Sports News" eyebrowColor="var(--color-blue-ink)" title={<span id="news-h">The latest from around the game</span>}
@@ -109,14 +110,19 @@ export function NewsSection() {
         <div id="news-panel" role="tabpanel" aria-labelledby={`news-tab-${filter}`} className="mt-6">
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {lead && <div className="md:col-span-2"><LeadStory n={lead} dir={dir} /></div>}
-            {rest.map((n) => <Story key={n.id} n={n} dir={dir} />)}
+            {rest.map((n, i) => <Story key={n.id} n={n} dir={dir} className={shown === FIRST && i >= PHONE_FIRST ? "max-sm:hidden" : ""} />)}
           </div>
           <div className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
             <p className="text-xs text-muted">
               Headlines and summaries belong to {sources.join(", ").replace(/, ([^,]*)$/, " and $1")}. Stories about betting are left out.
             </p>
+            {shown === FIRST && rest.length > PHONE_FIRST && (
+              <button onClick={() => setShown((s) => s + MORE)} className="inline-flex h-10 shrink-0 items-center rounded-xl border border-line-strong px-5 text-sm font-semibold text-ink transition-colors hover:bg-surface-2 sm:hidden">
+                More headlines <span className="tnum ml-1.5 text-muted">({list.length - 1 - PHONE_FIRST})</span>
+              </button>
+            )}
             {shown < list.length && (
-              <button onClick={() => setShown((s) => s + MORE)} className="inline-flex h-10 shrink-0 items-center rounded-xl border border-line-strong px-5 text-sm font-semibold text-ink transition-colors hover:bg-surface-2">
+              <button onClick={() => setShown((s) => s + MORE)} className={`h-10 shrink-0 items-center rounded-xl border border-line-strong px-5 text-sm font-semibold text-ink transition-colors hover:bg-surface-2 ${shown === FIRST ? "hidden sm:inline-flex" : "inline-flex"}`}>
                 More headlines <span className="tnum ml-1.5 text-muted">({list.length - shown})</span>
               </button>
             )}

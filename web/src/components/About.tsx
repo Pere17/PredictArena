@@ -10,7 +10,7 @@ const PILLARS = [
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-h" className="relative py-20 sm:py-28">
+    <section id="about" aria-labelledby="about-h" className="relative py-12 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Imagery: composed visual (placeholder for brand photography) */}

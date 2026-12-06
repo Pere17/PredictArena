@@ -23,7 +23,7 @@ export function FeatureCard({ icon, title, text, gold }: { icon: React.ReactNode
 
 export function WhyUs() {
   return (
-    <section id="why" aria-labelledby="why-h" className="py-20 sm:py-28">
+    <section id="why" aria-labelledby="why-h" className="py-12 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <Reveal><SectionHeading center eyebrow="Why PredictArena" title={<span id="why-h">Serious analysis, made simple</span>} sub="Everything you need to read a match properly, and nothing you don't." /></Reveal>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

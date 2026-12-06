@@ -172,7 +172,7 @@ function HowItWorks() {
 
 export function InsightCharts() {
   return (
-    <section id="insights" aria-labelledby="ins-h" className="relative py-20 sm:py-28">
+    <section id="insights" aria-labelledby="ins-h" className="relative py-12 sm:py-20 lg:py-28">
       <div className="absolute inset-0 -z-10 grid-bg opacity-40 [mask-image:radial-gradient(60%_60%_at_50%_40%,black,transparent)]" aria-hidden />
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">

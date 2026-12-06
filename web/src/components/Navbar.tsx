@@ -100,11 +100,12 @@ function DrawerAccount({ open, onGo }: { open: boolean; onGo: (id: string) => vo
   );
 }
 
-const LINKS = [
+const LINKS: { id: string; label: string; drawerOnly?: boolean }[] = [
   { id: "home", label: "Home" },
   { id: "sports", label: "Sports" },
   { id: "predictions", label: "Predictions" },
   { id: "news", label: "News" },
+  { id: "insights", label: "Insights", drawerOnly: true },
   { id: "simulator", label: "Aviator" },
   { id: "pricing", label: "Pricing" },
   { id: "about", label: "About" },
@@ -185,7 +186,7 @@ export function Navbar() {
           </a>
 
           <ul className="ml-4 hidden items-center gap-0.5 xl:flex">
-            {LINKS.map((l) => (
+            {LINKS.filter((l) => !l.drawerOnly).map((l) => (
               <li key={l.id}>
                 <a
                   href={`#${l.id}`}

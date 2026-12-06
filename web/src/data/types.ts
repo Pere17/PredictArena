@@ -5,7 +5,8 @@
  */
 
 export type SportId = "football" | "basketball" | "tennis" | "golf";
-export type Status = "upcoming" | "live" | "finished";
+/** postponed: postponed, suspended or cancelled; `minute` then holds the word to show. */
+export type Status = "upcoming" | "live" | "finished" | "postponed";
 export type Confidence = "Low" | "Medium" | "High";
 export type FormResult = "W" | "D" | "L";
 

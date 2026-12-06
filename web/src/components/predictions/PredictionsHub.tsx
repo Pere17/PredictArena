@@ -195,7 +195,7 @@ export function PredictionsHub() {
   const jump = (id: string) => document.getElementById(`league-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
-    <section id="predictions" aria-labelledby="pred-h" className="relative py-20 sm:py-28">
+    <section id="predictions" aria-labelledby="pred-h" className="relative py-12 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <Reveal><SectionHeading eyebrow="Predictions Hub" title={<span id="pred-h">Every fixture, read by the model</span>} sub="Pick a sport and a day. Each card shows the predicted score, how confident the model is, and the reasoning behind it." /></Reveal>

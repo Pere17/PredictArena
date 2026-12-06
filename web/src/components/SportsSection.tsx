@@ -30,6 +30,7 @@ function SportCard({ sport, index }: { sport: Sport; index: number }) {
   const hydrated = useHydrated();
   const data = useData();
   const c = SPORT_VAR[sport.id];
+  const live = sport.id === "football" || sport.id === "basketball";
   return (
     <Reveal delay={index * 80}>
       <button
@@ -38,21 +39,25 @@ function SportCard({ sport, index }: { sport: Sport; index: number }) {
         style={{ ["--tint" as string]: c }}
         aria-label={`View ${sport.name} predictions`}
       >
-        <div className="relative h-40 overflow-hidden border-b border-line bg-bg-2">
+        <div className="relative hidden h-40 overflow-hidden border-b border-line bg-bg-2 sm:block">
           <SportArt id={sport.id} />
           <span className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-xl bg-bg/70 backdrop-blur" style={{ color: c }}><SportGlyph sport={sport.id} size={24} /></span>
           <span className="absolute right-4 top-4 rounded-full bg-bg/75 px-2.5 py-1 text-[11px] font-semibold text-ink backdrop-blur">
-            {hydrated ? <><span className="tnum">{data.fixtures(sport.id, 0, now).length}</span> events today</> : <span className="skeleton inline-block h-3 w-16 rounded align-middle" />}
+            {live ? (hydrated ? <><span className="tnum">{data.fixtures(sport.id, 0, now).length}</span> events today</> : <span className="skeleton inline-block h-3 w-16 rounded align-middle" />) : "Sample data"}
           </span>
         </div>
-        <div className="flex flex-1 flex-col p-5">
-          <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: c }}>{sport.tagline}</p>
-          <h3 className="mt-1 font-display text-2xl font-bold text-ink">{sport.name}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted">{sport.description}</p>
-          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Competitions covered">
+        <div className="flex flex-1 flex-col p-4 sm:p-5">
+          <span className="mb-2 grid h-9 w-9 place-items-center rounded-lg bg-bg/60 sm:hidden" style={{ color: c }}><SportGlyph sport={sport.id} size={20} /></span>
+          <p className="hidden text-xs font-semibold uppercase tracking-wider sm:block" style={{ color: c }}>{sport.tagline}</p>
+          <h3 className="font-display text-lg font-bold text-ink sm:mt-1 sm:text-2xl">{sport.name}</h3>
+          <p className="mt-0.5 text-xs text-muted sm:hidden">
+            {live ? (hydrated ? <><span className="tnum">{data.fixtures(sport.id, 0, now).length}</span> today</> : " ") : "Sample data"}
+          </p>
+          <p className="mt-2 hidden text-sm leading-relaxed text-muted sm:block">{sport.description}</p>
+          <ul className="mt-4 hidden flex-wrap gap-1.5 sm:flex" aria-label="Competitions covered">
             {sport.competitions.map((comp) => <li key={comp} className="rounded-md border border-line bg-bg/40 px-2 py-1 text-[11px] font-medium text-ink-2">{comp}</li>)}
           </ul>
-          <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-ink transition-colors group-hover:text-[var(--tint)]">
+          <span className="mt-auto hidden items-center gap-1.5 pt-5 text-sm font-semibold sm:inline-flex text-ink transition-colors group-hover:text-[var(--tint)]">
             View predictions <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </span>
         </div>
@@ -63,10 +68,10 @@ function SportCard({ sport, index }: { sport: Sport; index: number }) {
 
 export function SportsSection() {
   return (
-    <section id="sports" aria-labelledby="sports-h" className="relative py-20 sm:py-28">
+    <section id="sports" aria-labelledby="sports-h" className="relative py-12 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <Reveal><SectionHeading eyebrow="Four sports, one platform" title={<span id="sports-h">Pick your arena</span>} sub="The same transparent method, tuned to the way each sport is actually won." /></Reveal>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 xl:grid-cols-4">
           {SPORTS.map((s, i) => <SportCard key={s.id} sport={s} index={i} />)}
         </div>
       </div>
