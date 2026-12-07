@@ -22,7 +22,7 @@ derived from the service key).
 football fixtures + stored predictions from `data/predictarena.db`, NBA games predicted
 with `models_saved/nba.joblib`, form, head-to-head, league tables and backtest accuracy.
 It runs at the end of `scripts/update_fixtures.bat`, so the site refreshes with the
-twice-daily job. The file is git-ignored and never served directly: it holds every
+update job (every 3 hours). The file is git-ignored and never served directly: it holds every
 prediction. Without it the site falls back to the illustrative sample data.
 
 On Vercel there is no local feed: `readFeed()` downloads it (server-side, service key) from

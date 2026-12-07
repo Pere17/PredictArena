@@ -36,7 +36,7 @@ copy .env.example .env      # fill in keys later; .env is never committed
 Nothing depends on a home PC:
 
 ```
-GitHub Actions (5 times a day)  ->  private Supabase bucket  <-  website on Vercel
+GitHub Actions (every 3 hours) ->  private Supabase bucket  <-  website on Vercel
   fixtures, NBA, predictions,       predictarena-data              reads the feed and crests
   website feed                      (database, feed, crests)       server-side
 ```
